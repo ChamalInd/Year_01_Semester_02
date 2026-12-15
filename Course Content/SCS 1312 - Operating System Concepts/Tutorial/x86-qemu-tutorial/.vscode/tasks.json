@@ -1,0 +1,45 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "x86: build boot image",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/debug-qemu-vscode.sh",
+            "args": [
+                "build"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "x86: start QEMU debug server",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/debug-qemu-vscode.sh",
+            "args": [
+                "start"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            "label": "x86: stop QEMU debug server",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/debug-qemu-vscode.sh",
+            "args": [
+                "stop"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent",
+                "panel": "dedicated"
+            }
+        }
+    ]
+}

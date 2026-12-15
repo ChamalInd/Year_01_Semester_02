@@ -1,0 +1,25 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "QEMU Tutorial (16-bit x86)",
+            "type": "gdb",
+            "request": "attach",
+            "target": "localhost:1234",
+            "remote": true,
+            "cwd": "${workspaceFolder}",
+            "gdbpath": "${workspaceFolder}/scripts/debug-gdb-wrapper.sh",
+            "stopAtConnect": true,
+            "valuesFormatting": "parseText",
+            "preLaunchTask": "x86: start QEMU debug server",
+            "postDebugTask": "x86: stop QEMU debug server",
+            "autorun": [
+                "set architecture i8086",
+                "set disassembly-flavor intel",
+                "add-symbol-file ${workspaceFolder}/build/tutorial-debug.o 0x7c00",
+                "break tutorial_program",
+                "continue"
+            ]
+        }
+    ]
+}
